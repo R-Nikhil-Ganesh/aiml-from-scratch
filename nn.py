@@ -12,7 +12,7 @@ X = np.array([
     [[0],[0]]
 ], dtype='float')
 
-y = np.array([[0],[1],[1],[0]],dtype='float')
+y = np.array([[0],[1],[1],[0]],dtype='float') #(4,1)
 
 n_x,n_h,n_y = 2,4,1
 
@@ -22,19 +22,19 @@ hidden = np.array([
 
 output = np.array([0],dtype='float')
 
-w1 = np.random.randn(n_x,n_h) #(2,4)
-w2 = np.random.randn(n_h,n_y) #(4,1)
+w1 = np.random.randn(n_h,n_x) #(4,2)
+w2 = np.random.randn(n_y,n_h) #(1,4)
 
-b1 = np.zeros((1,n_h))
-b2 = np.zeros((1,n_y))
+b1 = np.zeros((n_h,1))
+b2 = np.zeros((n_y,1))
 
 lr = 0.1
 print(w1.shape)
 print(X.shape)
 
 for epoch in range(1000):
-    for example in X: #example is (1,2)
-        Z1 = (example @ w1) + b1 #(1,4)
+    for example in X: #example is (2,1)
+        Z1 = (w1 @ example) + b1 #(4,1)
         a1 = relu(Z1)
-        Z2 = (a1 @ w2) + b2
+        Z2 = (w2 @ a1) + b2
         a2 = sigmoid(Z2) #output
